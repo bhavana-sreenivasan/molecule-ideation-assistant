@@ -71,7 +71,64 @@ generate → validate → diagnose ──(pass rate < threshold and iterations l
 - **Human review:** implemented with LangGraph `interrupt` and `MemorySaver`. The notebook simulates approval; in a real app this would come from a UI.
 
 ---
+---
 
+## Knowledge Graph (NetworkX)
+
+To improve traceability and relationship analysis, the project includes a NetworkX-based knowledge graph representing relationships between lead compounds, generated analogs, biological targets, and molecular-property categories.
+
+### Graph Structure
+
+The graph consists of four node types:
+
+- **Lead:** Starting drug molecules.
+- **Analog:** Generated molecular analogs.
+- **Target:** Biological targets associated with lead compounds.
+- **Category:** hERG risk levels and synthetic accessibility classes.
+
+### Relationships
+
+| Relationship | Connection |
+|---|---|
+| GENERATED | Lead → Analog |
+| TARGETS | Lead → Target |
+| HERG_RISK | Analog → hERG category |
+| SYNTHESIS | Analog → Synthesis category |
+
+### Features
+
+- Identifies leads sharing common biological targets.
+- Retrieves analogs associated with a particular target.
+- Filters analogs by hERG risk, synthesis complexity and filter status.
+- Ranks qualifying analogs using QED.
+- Provides evidence paths connecting leads, analogs and targets.
+- Visualizes molecular relationships using NetworkX and Matplotlib.
+
+### Knowledge Graph Visualization
+
+![Knowledge Graph](images/kg.png)
+
+### Running the Knowledge Graph
+
+Install the required dependencies:
+
+```bash
+pip install networkx pandas matplotlib
+```
+
+Run with demonstration data:
+
+```bash
+python molecule_kg.py --demo
+```
+
+Run with exported analog results:
+
+```bash
+python molecule_kg.py --csv analogs.csv
+```
+
+**Note:** The demonstration mode uses synthetic placeholder data to test graph construction, queries and visualization. Actual molecular results require exporting the corresponding results from the drug-ideation notebook into the expected CSV format.
 ## Setup
 
 ### Requirements
